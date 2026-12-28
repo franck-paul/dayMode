@@ -26,7 +26,7 @@ class FrontendTemplateCode
         string $_trg_HTML,
         string $_content_HTML
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord && App::frontend()->context()->$_trg_HTML->isStart()) : ?>
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord && App::frontend()->context()->{$_trg_HTML}->isStart()) : ?>
             $_content_HTML
         <?php endif;
     }
@@ -38,7 +38,7 @@ class FrontendTemplateCode
         string $_trg_HTML,
         string $_content_HTML
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord && App::frontend()->context()->$_trg_HTML->isEnd()) : ?>
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord && App::frontend()->context()->{$_trg_HTML}->isEnd()) : ?>
             $_content_HTML
         <?php endif;
     }
@@ -54,9 +54,9 @@ class FrontendTemplateCode
         array $_params_,
         string $_tag_
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord) {
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord) {
             echo App::frontend()->context()::global_filters(
-                \Dotclear\Helper\Date::dt2str($_format_, App::frontend()->context()->$_trg_HTML->strField('dt')),
+                \Dotclear\Helper\Date::dt2str($_format_, App::frontend()->context()->{$_trg_HTML}->strField('dt')),
                 $_params_,
                 $_tag_
             );
@@ -73,9 +73,9 @@ class FrontendTemplateCode
         array $_params_,
         string $_tag_
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord) {
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord) {
             echo App::frontend()->context()::global_filters(
-                (string) App::frontend()->context()->$_trg_HTML->intField('nb_post'),
+                (string) App::frontend()->context()->{$_trg_HTML}->intField('nb_post'),
                 $_params_,
                 $_tag_
             );
@@ -91,16 +91,16 @@ class FrontendTemplateCode
         string $_post_type_,
         string $_content_HTML
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord) {
-            App::frontend()->context()->$_trg_HTML = App::blog()->getDates([
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord) {
+            App::frontend()->context()->{$_trg_HTML} = App::blog()->getDates([
                 'type'      => $_type_,
                 'post_type' => $_post_type_,
-                'next'      => App::frontend()->context()->$_trg_HTML->strField('dt'),
+                'next'      => App::frontend()->context()->{$_trg_HTML}->strField('dt'),
             ]);
-            while (App::frontend()->context()->$_trg_HTML->fetch()) : ?>
+            while (App::frontend()->context()->{$_trg_HTML}->fetch()) : ?>
             $_content_HTML
         <?php endwhile;
-            App::frontend()->context()->$_trg_HTML = null;
+            App::frontend()->context()->{$_trg_HTML} = null;
         }
     }
 
@@ -113,16 +113,16 @@ class FrontendTemplateCode
         string $_post_type_,
         string $_content_HTML
     ): void {
-        if (App::frontend()->context()->$_trg_HTML instanceof \Dotclear\Database\MetaRecord) {
-            App::frontend()->context()->$_trg_HTML = App::blog()->getDates([
+        if (App::frontend()->context()->{$_trg_HTML} instanceof \Dotclear\Database\MetaRecord) {
+            App::frontend()->context()->{$_trg_HTML} = App::blog()->getDates([
                 'type'      => $_type_,
                 'post_type' => $_post_type_,
-                'previous'  => App::frontend()->context()->$_trg_HTML->strField('dt'),
+                'previous'  => App::frontend()->context()->{$_trg_HTML}->strField('dt'),
             ]);
-            while (App::frontend()->context()->$_trg_HTML->fetch()) : ?>
+            while (App::frontend()->context()->{$_trg_HTML}->fetch()) : ?>
             $_content_HTML
         <?php endwhile;
-            App::frontend()->context()->$_trg_HTML = null;
+            App::frontend()->context()->{$_trg_HTML} = null;
         }
     }
 
