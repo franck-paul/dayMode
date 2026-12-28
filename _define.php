@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'dayMode',
         'Provides daily archives and an associated calendar widget',
         'Pep and contributors',
-        '9.0',
+        '9.1',
         [
-            'date'     => '2026-11-08T10:13:03+0100',
+            'date'     => '2026-12-28T17:36:42+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper', '2.9'],
